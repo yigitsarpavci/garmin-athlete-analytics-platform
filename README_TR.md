@@ -119,6 +119,7 @@ Panel kişisel sağlık verisi sunduğu için sunucu yalnızca bu bilgisayara ki
 - **CORS yoktur.** Farklı `Origin` veya `Sec-Fetch-Site: cross-site` içeren istekler `403` alır; tarayıcında açık başka bir site verini okuyamaz veya `/api/sync` tetikleyemez.
 - `GET` uç noktalarının yan etkisi yoktur (yalnızca `POST /api/sync` ve `POST /api/session/keepalive` Garmin'e bağlanır). POST gövdesi 1 MB ile sınırlıdır.
 - Arayüz **internetsiz** çalışır: Lucide ve fontlar sürümleri sabitlenmiş ve SHA-256 özetleriyle [`app/static/vendor/VENDOR.md`](app/static/vendor/VENDOR.md) içinde yerel olarak tutulur.
+- **AI koç istisnası:** bir LLM sağlayıcısı (Gemini / OpenAI anahtarı veya kurulu `agy` CLI) varsa, antrenman ve sağlık bağlamını içeren sohbet istemleri o sağlayıcıya gönderilir. Hiçbiri yoksa yanıtlar yerel kural motorundan gelir.
 - Kişisel telemetri `data/` klasöründedir (git'e girmez). Demo modu (`GARMIN_DEMO_MODE=1`) Garmin hesabına ve `data/` klasörüne dokunmaz.
 
 ## Dil ve Kurallar

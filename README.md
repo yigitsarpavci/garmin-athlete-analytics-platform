@@ -1,7 +1,7 @@
 # Garmin Athlete Analytics Platform
 
 [![Tests](https://github.com/yigitsarpavci/garmin-athlete-analytics-platform/actions/workflows/tests.yml/badge.svg)](https://github.com/yigitsarpavci/garmin-athlete-analytics-platform/actions/workflows/tests.yml)
-[![Coverage](https://img.shields.io/badge/coverage-76%25-yellowgreen)](#tests)
+[![Coverage](https://img.shields.io/badge/coverage-72%25-yellowgreen)](#tests)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 A personal training-analytics app built on my own Garmin data. A Node script pulls 93 days of activities, sleep, overnight HRV, body weight, strength sets and 1 Hz `.fit` streams from Garmin Connect through an MCP server; a Python engine turns them into training-load (ACWR) guidance, a weekly plan, post-workout debriefs and an AI coach; and a local dashboard (also packaged as a native macOS app) shows it on one screen.
@@ -39,7 +39,7 @@ python3 app/server.py --demo   # synthetic data, no Garmin account needed
 - **Weekly plan.** Two full-body strength sessions (alternating Workout A / B, 5×5) and two to three runs, named after Garmin Quick Workouts (Interval, Tempo, Zone 2) with heart-rate bands from the athlete's own max HR. When Garmin's three load-focus bars are already full, the run target drops and a deload is suggested instead of extra volume. Lift targets come from the athlete's own set history.
 - **Post-workout debrief.** Each session is compared on five points: load and ACWR, Garmin training status and VO₂ max trend, the last 24 h of biometrics (weight, resting HR, HRV, sleep, Body Battery), heart rate against the previous session of the same type, and strength tonnage and PRs.
 - **High-resolution data.** A binary `.fit` decoder extracts 1 Hz heart rate, cadence, stride length, ground contact time and vertical oscillation; 5-minute overnight HRV and respiration series are exposed by the API.
-- **AI coach.** Chat backed by Gemini with OpenAI (`gpt-4o-mini`) as a second provider, and deterministic rule-based answers when no key is set. The prompt carries the current load, plan and recent sessions.
+- **AI coach.** Chat that tries Gemini (Google GenAI SDK), then OpenAI (`gpt-4o-mini`), then a locally installed Antigravity `agy` CLI, and falls back to deterministic rule-based answers when none is available. The prompt carries the current load, plan and recent sessions.
 - **Sync.** Incremental Garmin sync every 15 minutes (`GARMIN_SYNC_INTERVAL_SEC`), quick retries when Garmin data is incomplete, a cross-process fetch lock, a 4-minute session keep-alive, and automatic reload when data files change.
 - **Demo mode.** `--demo` (or `GARMIN_DEMO_MODE=1`) runs everything on synthetic data in `sample_data/` without a Garmin account.
 
@@ -107,7 +107,7 @@ Following every session, the platform benchmarks live telemetry against baseline
 make test   # or python3 tests/run_tests.py
 ```
 
-101 tests (unit, API, data-integrity, security and UI-contract) cover the load and quota calculations, weekly-plan transitions (Monday reset, carrying over a deficit, off-plan runs), `.fit` and high-resolution stream parsing, the API endpoints, the security headers and host checks, and parity between the engine on real-shaped and synthetic data. Line coverage of `app/` is 76% and CI fails below 70%. CI runs on Python 3.10 and 3.12, lints with ruff, and fails if the precompiled Tailwind CSS is stale.
+101 tests (unit, API, data-integrity, security and UI-contract) cover the load and quota calculations, weekly-plan transitions (Monday reset, carrying over a deficit, off-plan runs), `.fit` and high-resolution stream parsing, the API endpoints, the security headers and host checks, and parity between the engine on real-shaped and synthetic data. Statement coverage of `app/` is 72% (CI, Python 3.12) and CI fails below 70%. CI runs on Python 3.10 and 3.12, lints with ruff, and fails if the precompiled Tailwind CSS is stale.
 
 ---
 
@@ -115,7 +115,7 @@ make test   # or python3 tests/run_tests.py
 
 - **Standard-library HTTP server.** `ThreadingHTTPServer` plus a small router keeps the runtime to Python, pandas and NumPy, which matters for a desktop app that starts its own server. The cost is hand-written routing, headers and request limits that a framework would provide.
 - **Garmin's load values, not a re-implementation.** Acute/chronic load and training status come from Garmin (Firstbeat) rather than being recomputed, so the dashboard agrees with the watch; the engine adds the decisions on top (ACWR bands, plan, deload).
-- **Local-only by design.** Health data never leaves the machine: the server binds to `127.0.0.1`, rejects foreign hosts and origins, and vendors its UI libraries so no CDN is contacted.
+- **Local-first by design.** Data is stored and served locally: the server binds to `127.0.0.1`, rejects foreign hosts and origins, and vendors its UI libraries so no CDN is contacted. The exception is the AI coach: when an LLM provider is configured or the `agy` CLI is installed, chat prompts (which include training and health context) are sent to that provider.
 - **Rules first, LLM second.** Plans, thresholds and debriefs are deterministic and tested; the AI coach only explains them, and works without a key.
 - **Mixins over one engine class.** `GarminAthleteEngine` is composed from focused mixins (load, quota, sleep, strength, debrief), which keeps files small but couples them through shared state.
 
