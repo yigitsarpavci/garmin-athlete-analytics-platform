@@ -11,4 +11,4 @@ I aim to acknowledge reports within a few days. This is a personal portfolio pro
 
 ## What is already automated
 - CodeQL code scanning, Dependabot alerts/updates and secret scanning with push protection are enabled.
-- Secrets are read from environment variables (see `.env.example`); no real credentials are committed.
+- Optional LLM API keys (`GEMINI_API_KEY`, `OPENAI_API_KEY`) are read from environment variables; personal telemetry in `data/` is git-ignored, and no real credentials are committed.

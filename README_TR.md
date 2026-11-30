@@ -1,35 +1,35 @@
 # Garmin Connect Çoklu-Branş Sporcu Performans ve Analitik Platformu
 
-Bu platform, Garmin Connect ekosisteminden (biyometrik saat sensörleri ve Firstbeat algoritmaları) toplanan ham telemetriyi ($N=93$ gün, çoklu branş aktiviteleri, uyku ve HRV geceleri, vücut ağırlığı ve salon setleri) işleyen; spor bilimlerine dayalı dinamik dönemleme, yapay zeka koçluğu ve **tam teşekküllü karanlık mod sporcu gösterge paneli (Web Dashboard)** sunan uçtan uca entegre bir sistemdir.
+Bu platform, Garmin Connect'ten (biyometrik saat sensörleri ve Firstbeat metrikleri) toplanan ham telemetriyi (93 gün, çoklu branş aktiviteleri, uyku ve gece HRV kayıtları, vücut ağırlığı, salon setleri ve 1 Hz `.fit` akışları) işleyen; antrenman yükü (ACWR) rehberliği, esnek haftalık plan, antrenman sonrası özet ve AI koç sunan yerel bir web panelidir (macOS için `WKWebView` masaüstü uygulaması olarak da paketlenir).
 
 ---
 
-## 🌟 Temel Mimari ve Sistem Özellikleri
+## Temel Mimari ve Sistem Özellikleri
 
-1. **Arka Planda Tavizsiz Matematik, Ön Planda Sade Sporcu Dili:**
-   - **Arka Planda:** Firstbeat Akut/Kronik Antrenman Yükü (ACWR / Gabbett modeli), Kardiyak Verimlilik Faktörü ($EF = \text{Hız} / \text{Nabız}$ m/atım), Mifflin-St Jeor BMR, dinamik TDEE, makro bölüşümleri ve Pearson korelasyon matrisi en derin matematiksel hassasiyetle hesaplanır.
+1. **Arka Planda İstatistiksel Hesaplama, Ön Planda Sade Sporcu Dili:**
+   - **Arka Planda:** Firstbeat Akut/Kronik Antrenman Yükü (ACWR / Gabbett bantları), Kardiyak Verimlilik Faktörü ($EF = \text{Hız} / \text{Nabız}$, m/atım), Garmin 28 günlük ortalama harcamasına dayalı günlük enerji ve makro hedefleri (`2,0 g/kg` protein, `0,9 g/kg` yağ) ve p-değerli Pearson korelasyon matrisi hesaplanır.
    - **Ön Planda:** Sporcuya ara formüller yerine doğrudan **Net Sonuç** ve **Yapılması Gereken Eylemler** pratik bir dille aktarılır.
 
 2. **Kural Tabanlı Haftalık Dönemleme:**
-   - **Kuvvet:** her zaman haftada 2 seans, Workout A / Workout B (tam vücut 5x5 bileşik hareketler) dönüşümlü; ilerleme hedefleri sporcunun kendi Garmin set geçmişinden türetilir.
+   - **Kuvvet:** her zaman haftada 2 seans, Workout A / Workout B (tam vücut 5×5 bileşik hareketler) dönüşümlü; ilerleme hedefleri sporcunun kendi Garmin set geçmişinden türetilir.
    - **Koşu:** haftada 2-3 koşu tabanı. Tüm Firstbeat yük çubukları dolduğunda haftalık hedef bilinçli olarak 0-1'e düşebilir (aşırı yüklenme koruması).
    - **Fazladan hacim yerine deload:** tüm çubuklar doluysa ve Pazar'a kadar azalmayacaksa hafta sonuna kadar deload önerilir, ekstra salon seansı asla eklenmez.
    - **Koşu dili:** koşu önerileri Garmin Quick Workout isimleriyle (**İnterval**, **Tempo**, **Zone 2**) ve sporcunun kendi maksimum nabzının yüzdesi olarak türetilen nabız bantlarıyla verilir.
 
-3. **7 Günlük Ayrıntılı Egzersiz, Set, Tekrar ve Ağırlık Reçetesi:**
-   - Her günün amacı, ısınma protokolü, set/tekrar sayıları, Garmin telemetrisinden hesaplanan Progressive Overload kilo hedefleri (+2.5 kg üst vücut, +2.5-5.0 kg alt vücut), dinlenme süreleri, hedef RPE, koşu nabız/tempoları, soğuma ve günlük makro beslenme hedefleri.
+3. **8 Esnek Antrenman ve Toparlanma Şablonu:**
+   - Workout A, Workout B, Zone 2, İnterval, Tempo ve 3 dinlenme/toparlanma şablonu için ısınma, set/tekrar sayıları, Garmin set geçmişinden hesaplanan ağırlık hedefleri (`+2.5 kg` / `+5.0 kg`), dinlenme süreleri, hedef RPE, koşu nabız bantları ve günlük makro beslenme hedefleri.
 
-4. **Gerçek LLM Entegreli AI Sporcu Koçu:**
-   - Garmin telemetrisiyle anlık beslenen ve sporcunun profil geçmişini bağlam olarak alan interaktif yapay zeka danışmanı.
+4. **AI Sporcu Koçu:**
+   - Güncel antrenman yükünü, haftalık kotayı ve son seansları bağlam olarak kullanan sohbet arayüzü. Sırasıyla Google GenAI SDK (`GEMINI_API_KEY`), OpenAI SDK (`OPENAI_API_KEY`, `gpt-4o-mini`) ve kuruluysa yerel Antigravity `agy` CLI'ını dener; hiçbiri yoksa deterministik kural motoruyla yanıt verir.
 
 5. **Yüksek Çözünürlüklü İkili FIT (`1 Hz`), Adaptif Oturum Koruma ve Demo Modu:**
-   - **İkili FIT & 5dk HRV (`app/engine/fit_stream_parser.py`):** `1 Hz` nabız, kadans, adım uzunluğu, Running Dynamics (`GCT`, dikey salınım/oran) ve 5 dakikalık gece HRV RMSSD kanalları `/api/garmin-expansion` üzerinden sunulur.
-   - **Kesintisiz Oturum & Tek Ekran Arayüz:** 4 dakikalık adaptif keep-alive döngüsü (`/api/session/keepalive`) ile oturum kirasını korur; tüm sayfalar (Genel Bakış, Branşlar, Geçmiş, Analizler) `100vh` kaydırmasız koyu orman yeşili arayüzde sunulur.
+   - **İkili FIT & Gece HRV (`app/engine/fit_stream_parser.py`):** `1 Hz` nabız, kadans, adım uzunluğu, yerle temas süresi (`GCT`) ve dikey salınımı çözer; motor ayrıca 5 dakikalık gece HRV (Garmin HRV tabanı için kullanılır) ve günlük solunum dosyalarını yükler.
+   - **Kesintisiz Oturum & Tek Ekran Arayüz:** 4 dakikalık adaptif keep-alive döngüsü (`/api/session/keepalive`) ile oturum kirasını korur; tüm sayfalar (Genel Bakış, Branşlar, Geçmiş, Analizler) tek ekranda karanlık arayüzde sunulur.
    - **Sentetik Demo Modu:** Canlı Garmin oturumu olmadan denemek için `GARMIN_DEMO_MODE=1` veya `--demo` bayrağıyla `sample_data/` üzerinden çalıştırılabilir.
 
 ---
 
-## 🚀 Hızlı Başlangıç
+## Hızlı Başlangıç
 
 ### 1. macOS Masaüstü Uygulaması veya Web Paneli Olarak Başlatma
 
@@ -50,11 +50,11 @@ Bu platform, Garmin Connect ekosisteminden (biyometrik saat sensörleri ve First
   http://localhost:8085
   ```
 
-### 2. Test Süitini Çalıştırma (`101/101` Test)
+### 2. Test Süitini Çalıştırma (`101` Test, %72 Kapsam)
 ```bash
 make test           # veya python3 tests/run_tests.py
 ```
-*Tüm matematiksel formüller, veri bütünlüğü, sporcu ilkeleri ve REST API uç noktaları otomatik doğrulanır.*
+*Birim, API, veri bütünlüğü, güvenlik ve arayüz sözleşmesi testlerini çalıştırır. `app/` kapsamı %72'dir (CI Python 3.10 ve 3.12'de çalışır, %70 altında başarısız olur, ruff ile kontrol eder ve güncel olmayan Tailwind CSS'i reddeder).*
 
 ### 3. Canlı Garmin Connect Telemetrisini Güncelleme
 ```bash
@@ -64,14 +64,31 @@ make fetch          # veya node ./scripts/fetch_garmin_data.mjs
 
 ---
 
-## 📂 Dizin Yapısı
+## Tasarım Kararları ve Ödünleşimler
+
+- **Standart kütüphane HTTP sunucusu.** `ThreadingHTTPServer` ile bağımlılıklar Python, pandas ve NumPy ile sınırlı kalır (yerel masaüstü uygulaması için avantaj); karşılığında yönlendirme, başlıklar ve istek sınırları elle yazılır.
+- **Garmin yük değerlerinin doğrudan kullanımı.** Akut/kronik yük ve antrenman durumu Garmin'den (Firstbeat) alınır, yeniden hesaplanmaz; panel saatle tutarlı kalır, motor üstüne ACWR bantları ve plan kararlarını ekler.
+- **Önce yerel çalışma.** Sunucu yalnızca `127.0.0.1` üzerinde dinler, farklı kaynaklı istekleri reddeder ve arayüz kütüphanelerini yerel tutar (CDN çağrısı yok). Tek istisna, bir LLM sağlayıcısı yapılandırıldığında veya `agy` CLI kuruluysa sohbet istemlerinin o sağlayıcıya gönderilmesidir.
+- **Önce kural motoru, sonra LLM.** Planlar, eşikler ve özetler deterministik ve testlidir; AI koç yalnızca bunları açıklar ve anahtar olmadan da çalışır.
+- **Tek sınıf yerine mixin mimarisi.** `GarminAthleteEngine` odaklı mixin sınıflarından (yük, kota, uyku, kuvvet, özet) oluşur; dosyalar küçük kalır ancak paylaşılan durum üzerinden bağlıdır.
+
+## Bilinen Kısıtlar
+
+- **Tek sporcu.** Tek profil ve tek veri klasörü vardır; çoklu kullanıcı desteği yoktur.
+- **Resmi olmayan Garmin API bağımlılığı.** Senkronizasyon topluluk MCP sunucusu ve Garmin Connect web oturumu üzerinden çalışır; Garmin değişiklikleri canlı senkronizasyonu bozabilir (demo modu çalışmaya devam eder).
+- **Tıbbi tavsiye değildir.** Eşikler literatürdeki genel kurallara dayanır, bireysel sakatlık öngörüsü değildir.
+- **macOS uygulaması imzasızdır** (ad-hoc) ve yalnızca Apple Silicon içindir.
+
+---
+
+## Dizin Yapısı
 
 ```
 garmin-athlete-analytics-platform/
 ├── app/                              # Web Uygulaması, Motor & Arayüz
 │   ├── server.py                     # REST API ve HTTP Sunucusu
 │   ├── garmin_engine.py              # Performans, ACWR ve Progresyon Motoru
-│   ├── ai_coach.py                   # Gerçek AI Entegrasyonlu Koçluk Modülü
+│   ├── ai_coach.py                   # Çoklu sağlayıcılı AI koçluk servisi
 │   ├── engine/                       # Modüler telemetri, kota, morfoloji katmanları
 │   └── static/                       # Karanlık mod modüler Web Paneli
 ├── sample_data/                      # GitHub klonları için sentetik demo verileri
@@ -92,18 +109,21 @@ garmin-athlete-analytics-platform/
 
 ---
 
-## 📡 REST API Uç Noktaları Rehberi
+## REST API Uç Noktaları Rehberi
 
 | Uç Nokta | Metot | Açıklama |
-| :--- | :--- | :--- |
-| `/api/overview` | `GET` | Sporcu temel KPI'ları, bugünkü antrenman durumu ve haftalık kota. |
-| `/api/gym-history` | `GET` | Kasım ayı 5 salon seansının tüm set, tekrar ve ağırlık dökümü. |
-| `/api/daily-protocols` | `GET` | 7 günlük derinlemesine egzersiz, set, tekrar, kilo hedefi ve beslenme reçetesi. |
-| `/api/progression` | `GET` | Dogmatik olmayan seviye atlama, gün artırma ve stil geçiş analizi. |
-| `/api/chat` | `POST` | Gerçek yapay zeka (Gemini 3.8 / 4 Hydrogen) spor danışmanı sohbeti. |
+| :--- | :---: | :--- |
 | `/api/status` | `GET` | Sunucu sağlık durumu, demo/canlı modu ve yuvarlanan oturum bilgisi. |
 | `/api/session/keepalive` | `GET` / `POST` | Adaptif 4 dk Garmin Connect oturum koruma ve kira yenileme nabzı. |
-| `/api/sync` | `POST` | Canlı Garmin senkronizasyonu veya yerel telemetri + kira yenileme. |
+| `/api/overview` | `GET` | 93 günlük sporcu özeti, esnek haftalık kota, kilo, VO2 max ve uyku puanları. |
+| `/api/post-workout-debrief` | `GET` | 5 maddelik antrenman sonrası özet (isteğe bağlı `?idx=` seçicisiyle). |
+| `/api/daily-protocols` | `GET` | 8 esnek antrenman ve toparlanma şablonu (ağırlık ve beslenme hedefleriyle). |
+| `/api/gym-history` | `GET` | Kayıtlı tüm kuvvet seanslarının sayfalı (`?limit=&offset=`) set, ağırlık ve 5×5 progresyon dökümü. |
+| `/api/activities` | `GET` | Kayıtlı tüm Garmin aktiviteleri (branş filtresi destekli). |
+| `/api/correlations` | `GET` | p-değerleriyle Pearson korelasyon matrisi. |
+| `/api/progression` | `GET` | Haftalık koşu hacmi (2 vs 3 koşu), A/B 5×5 kuvvet ilerlemesi ve deload değerlendirmesi. |
+| `/api/sync` | `POST` | Canlı Garmin senkronizasyonu veya yerel telemetri yenileme. |
+| `/api/chat` | `POST` | Bağlam destekli AI koç sohbeti (Gemini / OpenAI / yerel `agy` CLI / kural motoru yedeği). |
 
 ## Sporcu Profili (kodda kişisel veri yok)
 
