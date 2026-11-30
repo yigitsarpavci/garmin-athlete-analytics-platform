@@ -156,7 +156,7 @@ class GarminAthleteEngine(
             return summ[-1]["weight_kg"] if date_str else summ[-1]["weight_kg"]
         return self._fallback_weight()
 
-    ZONE_TOKENS = ("[[Z2_HR]]", "[[Z2_HR_CAP]]", "[[Z2_PACE]]", "[[INT_HR]]", "[[INT_PACE]]", "[[Z45_HR]]", "[[WARM_HR]]", "[[Z2_HR_MID]]", "[[Z1_HR]]", "[[Z1_CAP]]", "[[REST_CAP]]")
+    ZONE_TOKENS = ("[[Z2_HR]]", "[[Z2_HR_CAP]]", "[[Z2_PACE]]", "[[INT_HR]]", "[[INT_PACE]]", "[[Z45_HR]]", "[[WARM_HR]]", "[[Z2_HR_MID]]", "[[Z1_HR]]", "[[Z1_CAP]]", "[[REST_CAP]]", "[[Z3_HR]]")
 
     @staticmethod
     def _fmt_pace(sec: float) -> str:
@@ -166,7 +166,7 @@ class GarminAthleteEngine(
     def get_training_zones(self) -> Dict[str, str]:
         """
         Antrenman reçetelerindeki nabız ve tempo değerlerini sporcunun KENDİ verisinden türetir:
-        nabız bantları maksimum nabzın yüzdesidir (Z2 %69-74, interval %85-89, Z4-5 %84-90, ısınma %66.5-71.4, Zone 1 %57-65, Zone 1 tavan %55, dinlenme/parasempatik tavan %50);
+        nabız bantları maksimum nabzın yüzdesidir (Z2 %69-74, interval %85-89, tempo (Z3) %76-84, Z4-5 %84-90, ısınma %66.5-71.4, Zone 1 %57-65, Zone 1 tavan %55, dinlenme/parasempatik tavan %50);
         Zone 2 temposu, Z2 nabzındaki kardiyak verimlilikten (EF = m/dk / bpm); interval temposu güncel 5K temposunun %90'ıdır.
         Veri yoksa tempo '--' döner.
         """
@@ -200,6 +200,7 @@ class GarminAthleteEngine(
             "[[Z2_PACE]]": pace_z2,
             "[[INT_HR]]": f"{int(round(0.847 * mx))} - {int(round(0.887 * mx))} bpm",
             "[[INT_PACE]]": pace_int,
+            "[[Z3_HR]]": f"{int(round(0.76 * mx))} - {int(round(0.84 * mx))} bpm",
             "[[Z45_HR]]": f"{int(round(0.837 * mx))} - {int(round(0.90 * mx))} bpm",
             "[[WARM_HR]]": f"{int(round(0.665 * mx))}-{int(round(0.714 * mx))} bpm",
             "[[Z1_HR]]": f"{int(round(0.57 * mx))}-{int(round(0.65 * mx))} bpm",
@@ -447,9 +448,12 @@ class GarminAthleteEngine(
                 "sedentary_h": (s.get("sedentarySeconds") or 0) / 3600.0 if s.get("sedentarySeconds") else None,
                 "active_h": ((s.get("activeSeconds") or 0) + (s.get("highlyActiveSeconds") or 0)) / 3600.0 if s.get("activeSeconds") else None,
                 "sleep_score": sl.get("sleepScore"),
-                "sleep_h": (sl.get("totalSleepTimeInSeconds") or 0) / 3600.0 if sl.get("totalSleepTimeInSeconds") else None,
-                "deep_h": (sl.get("deepTime") or 0) / 3600.0 if sl.get("deepTime") is not None else None,
-                "light_h": (sl.get("lightTime") or 0) / 3600.0 if sl.get("lightTime") is not None else None,
+                "sleep_h": (sl.get("totalSleepTimeInSeconds") or sl.get("sleepTimeSeconds") or 0) / 3600.0
+                           if (sl.get("totalSleepTimeInSeconds") or sl.get("sleepTimeSeconds")) else None,
+                "deep_h": (sl.get("deepTime", sl.get("deepSleepSeconds")) or 0) / 3600.0
+                          if sl.get("deepTime", sl.get("deepSleepSeconds")) is not None else None,
+                "light_h": (sl.get("lightTime", sl.get("lightSleepSeconds")) or 0) / 3600.0
+                           if sl.get("lightTime", sl.get("lightSleepSeconds")) is not None else None,
                 "rem_h": (sl.get("remTime") or 0) / 3600.0 if sl.get("remTime") is not None else None,
                 "hrv_night": sl.get("avgOvernightHrv"),
                 "hrv_7d": sl.get("hrv7dAverage"),
