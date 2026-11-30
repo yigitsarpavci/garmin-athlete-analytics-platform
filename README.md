@@ -2,6 +2,7 @@
 
 [![Tests](https://github.com/yigitsarpavci/garmin-athlete-analytics-platform/actions/workflows/tests.yml/badge.svg)](https://github.com/yigitsarpavci/garmin-athlete-analytics-platform/actions/workflows/tests.yml)
 [![Coverage](https://img.shields.io/badge/coverage-72%25-yellowgreen)](#tests)
+[![Security: CodeQL](https://img.shields.io/badge/security-CodeQL%20%7C%20Dependabot-success?logo=github)](https://github.com/yigitsarpavci/garmin-athlete-analytics-platform/security)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 A personal training-analytics app built on my own Garmin data. A Node script pulls 93 days of activities, sleep, overnight HRV, body weight, strength sets and 1 Hz `.fit` streams from Garmin Connect through an MCP server; a Python engine turns them into training-load (ACWR) guidance, a weekly plan, post-workout debriefs and an AI coach; and a local dashboard (also packaged as a native macOS app) shows it on one screen.
