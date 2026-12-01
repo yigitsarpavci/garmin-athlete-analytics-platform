@@ -214,6 +214,8 @@ garmin-athlete-analytics-platform/
 │   ├── ai_coach.py                   # Multi-provider LLM coaching service
 │   ├── engine/                       # Modular telemetry, quota & morphology mixins
 │   └── static/                       # Dark-mode modular web dashboard (vendor/: pinned offline libs & fonts)
+├── macos/                            # Native macOS WKWebView app (GarminApp.swift, build_app.sh)
+├── tools/                            # Build helpers (build_css.sh)
 ├── sample_data/                      # Synthetic demo telemetry for quickstarts
 ├── data/                             # Local Garmin telemetry JSONs (gitignored)
 │   └── archive/                      # Archived single-activity raw JSONs

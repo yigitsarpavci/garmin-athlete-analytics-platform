@@ -91,6 +91,8 @@ garmin-athlete-analytics-platform/
 │   ├── ai_coach.py                   # Çoklu sağlayıcılı AI koçluk servisi
 │   ├── engine/                       # Modüler telemetri, kota, morfoloji katmanları
 │   └── static/                       # Karanlık mod modüler Web Paneli
+├── macos/                            # Yerel macOS WKWebView uygulaması (GarminApp.swift, build_app.sh)
+├── tools/                            # Derleme araçları (build_css.sh)
 ├── sample_data/                      # GitHub klonları için sentetik demo verileri
 ├── data/                             # Yerel canlı Garmin verileri (gitignored)
 │   └── archive/                      # Tekil aktivite arşiv JSON kayıtları
