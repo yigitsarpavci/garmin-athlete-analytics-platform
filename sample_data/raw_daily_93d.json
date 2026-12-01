@@ -27,7 +27,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 83,
+      "bodyBatteryHighestValue": 87,
+      "bodyBatteryLowestValue": 37
     },
     "2026-01-02": {
       "userProfileId": 100000001,
@@ -56,7 +59,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 71,
+      "bodyBatteryHighestValue": 71,
+      "bodyBatteryLowestValue": 14
     },
     "2026-01-03": {
       "userProfileId": 100000001,
@@ -85,7 +91,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 72,
+      "bodyBatteryHighestValue": 73,
+      "bodyBatteryLowestValue": 19
     },
     "2026-01-04": {
       "userProfileId": 100000001,
@@ -114,7 +123,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 71,
+      "bodyBatteryHighestValue": 72,
+      "bodyBatteryLowestValue": 31
     },
     "2026-01-05": {
       "userProfileId": 100000001,
@@ -143,7 +155,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 69,
+      "bodyBatteryHighestValue": 73,
+      "bodyBatteryLowestValue": 21
     },
     "2026-01-06": {
       "userProfileId": 100000001,
@@ -172,7 +187,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 71,
+      "bodyBatteryHighestValue": 75,
+      "bodyBatteryLowestValue": 5
     },
     "2026-01-07": {
       "userProfileId": 100000001,
@@ -201,7 +219,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 80,
+      "bodyBatteryHighestValue": 80,
+      "bodyBatteryLowestValue": 19
     },
     "2026-01-08": {
       "userProfileId": 100000001,
@@ -230,7 +251,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 92,
+      "bodyBatteryHighestValue": 93,
+      "bodyBatteryLowestValue": 44
     },
     "2026-01-09": {
       "userProfileId": 100000001,
@@ -259,7 +283,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 88,
+      "bodyBatteryHighestValue": 91,
+      "bodyBatteryLowestValue": 18
     },
     "2026-01-10": {
       "userProfileId": 100000001,
@@ -288,7 +315,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 86,
+      "bodyBatteryHighestValue": 88,
+      "bodyBatteryLowestValue": 43
     },
     "2026-01-11": {
       "userProfileId": 100000001,
@@ -317,7 +347,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 77,
+      "bodyBatteryHighestValue": 79,
+      "bodyBatteryLowestValue": 30
     },
     "2026-01-12": {
       "userProfileId": 100000001,
@@ -346,7 +379,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 92,
+      "bodyBatteryHighestValue": 95,
+      "bodyBatteryLowestValue": 21
     },
     "2026-01-13": {
       "userProfileId": 100000001,
@@ -375,7 +411,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 70,
+      "bodyBatteryHighestValue": 70,
+      "bodyBatteryLowestValue": 6
     },
     "2026-01-14": {
       "userProfileId": 100000001,
@@ -404,7 +443,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 87,
+      "bodyBatteryHighestValue": 87,
+      "bodyBatteryLowestValue": 19
     },
     "2026-01-15": {
       "userProfileId": 100000001,
@@ -433,7 +475,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 70,
+      "bodyBatteryHighestValue": 72,
+      "bodyBatteryLowestValue": 5
     },
     "2026-01-16": {
       "userProfileId": 100000001,
@@ -462,7 +507,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 74,
+      "bodyBatteryHighestValue": 78,
+      "bodyBatteryLowestValue": 27
     },
     "2026-01-17": {
       "userProfileId": 100000001,
@@ -491,7 +539,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 86,
+      "bodyBatteryHighestValue": 89,
+      "bodyBatteryLowestValue": 40
     },
     "2026-01-18": {
       "userProfileId": 100000001,
@@ -520,7 +571,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 78,
+      "bodyBatteryHighestValue": 81,
+      "bodyBatteryLowestValue": 8
     },
     "2026-01-19": {
       "userProfileId": 100000001,
@@ -549,7 +603,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 83,
+      "bodyBatteryHighestValue": 86,
+      "bodyBatteryLowestValue": 35
     },
     "2026-01-20": {
       "userProfileId": 100000001,
@@ -578,7 +635,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 90,
+      "bodyBatteryHighestValue": 94,
+      "bodyBatteryLowestValue": 22
     },
     "2026-01-21": {
       "userProfileId": 100000001,
@@ -607,7 +667,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 88,
+      "bodyBatteryHighestValue": 92,
+      "bodyBatteryLowestValue": 25
     },
     "2026-01-22": {
       "userProfileId": 100000001,
@@ -636,7 +699,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 91,
+      "bodyBatteryHighestValue": 93,
+      "bodyBatteryLowestValue": 39
     },
     "2026-01-23": {
       "userProfileId": 100000001,
@@ -665,7 +731,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 87,
+      "bodyBatteryHighestValue": 87,
+      "bodyBatteryLowestValue": 39
     },
     "2026-01-24": {
       "userProfileId": 100000001,
@@ -694,7 +763,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 68,
+      "bodyBatteryHighestValue": 70,
+      "bodyBatteryLowestValue": 11
     },
     "2026-01-25": {
       "userProfileId": 100000001,
@@ -723,7 +795,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 68,
+      "bodyBatteryHighestValue": 71,
+      "bodyBatteryLowestValue": 19
     },
     "2026-01-26": {
       "userProfileId": 100000001,
@@ -752,7 +827,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 69,
+      "bodyBatteryHighestValue": 69,
+      "bodyBatteryLowestValue": 25
     },
     "2026-01-27": {
       "userProfileId": 100000001,
@@ -781,7 +859,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 82,
+      "bodyBatteryHighestValue": 82,
+      "bodyBatteryLowestValue": 27
     },
     "2026-01-28": {
       "userProfileId": 100000001,
@@ -810,7 +891,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 84,
+      "bodyBatteryHighestValue": 87,
+      "bodyBatteryLowestValue": 26
     },
     "2026-01-29": {
       "userProfileId": 100000001,
@@ -839,7 +923,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 84,
+      "bodyBatteryHighestValue": 86,
+      "bodyBatteryLowestValue": 41
     },
     "2026-01-30": {
       "userProfileId": 100000001,
@@ -868,7 +955,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 72,
+      "bodyBatteryHighestValue": 74,
+      "bodyBatteryLowestValue": 6
     },
     "2026-01-31": {
       "userProfileId": 100000001,
@@ -897,7 +987,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 69,
+      "bodyBatteryHighestValue": 71,
+      "bodyBatteryLowestValue": 8
     },
     "2026-02-01": {
       "userProfileId": 100000001,
@@ -926,7 +1019,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 73,
+      "bodyBatteryHighestValue": 73,
+      "bodyBatteryLowestValue": 9
     },
     "2026-02-02": {
       "userProfileId": 100000001,
@@ -955,7 +1051,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 74,
+      "bodyBatteryHighestValue": 77,
+      "bodyBatteryLowestValue": 19
     },
     "2026-02-03": {
       "userProfileId": 100000001,
@@ -984,7 +1083,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 85,
+      "bodyBatteryHighestValue": 87,
+      "bodyBatteryLowestValue": 46
     },
     "2026-02-04": {
       "userProfileId": 100000001,
@@ -1013,7 +1115,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 76,
+      "bodyBatteryHighestValue": 77,
+      "bodyBatteryLowestValue": 13
     },
     "2026-02-05": {
       "userProfileId": 100000001,
@@ -1042,7 +1147,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 78,
+      "bodyBatteryHighestValue": 82,
+      "bodyBatteryLowestValue": 31
     },
     "2026-02-06": {
       "userProfileId": 100000001,
@@ -1071,7 +1179,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 80,
+      "bodyBatteryHighestValue": 82,
+      "bodyBatteryLowestValue": 32
     },
     "2026-02-07": {
       "userProfileId": 100000001,
@@ -1100,7 +1211,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 68,
+      "bodyBatteryHighestValue": 70,
+      "bodyBatteryLowestValue": 8
     },
     "2026-02-08": {
       "userProfileId": 100000001,
@@ -1129,7 +1243,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 89,
+      "bodyBatteryHighestValue": 92,
+      "bodyBatteryLowestValue": 42
     },
     "2026-02-09": {
       "userProfileId": 100000001,
@@ -1158,7 +1275,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 68,
+      "bodyBatteryHighestValue": 69,
+      "bodyBatteryLowestValue": 10
     },
     "2026-02-10": {
       "userProfileId": 100000001,
@@ -1187,7 +1307,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 79,
+      "bodyBatteryHighestValue": 82,
+      "bodyBatteryLowestValue": 23
     },
     "2026-02-11": {
       "userProfileId": 100000001,
@@ -1216,7 +1339,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 78,
+      "bodyBatteryHighestValue": 82,
+      "bodyBatteryLowestValue": 39
     },
     "2026-02-12": {
       "userProfileId": 100000001,
@@ -1245,7 +1371,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 79,
+      "bodyBatteryHighestValue": 79,
+      "bodyBatteryLowestValue": 22
     },
     "2026-02-13": {
       "userProfileId": 100000001,
@@ -1274,7 +1403,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 88,
+      "bodyBatteryHighestValue": 92,
+      "bodyBatteryLowestValue": 30
     },
     "2026-02-14": {
       "userProfileId": 100000001,
@@ -1303,7 +1435,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 70,
+      "bodyBatteryHighestValue": 72,
+      "bodyBatteryLowestValue": 12
     },
     "2026-02-15": {
       "userProfileId": 100000001,
@@ -1332,7 +1467,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 85,
+      "bodyBatteryHighestValue": 85,
+      "bodyBatteryLowestValue": 39
     },
     "2026-02-16": {
       "userProfileId": 100000001,
@@ -1361,7 +1499,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 71,
+      "bodyBatteryHighestValue": 72,
+      "bodyBatteryLowestValue": 8
     },
     "2026-02-17": {
       "userProfileId": 100000001,
@@ -1390,7 +1531,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 85,
+      "bodyBatteryHighestValue": 85,
+      "bodyBatteryLowestValue": 44
     },
     "2026-02-18": {
       "userProfileId": 100000001,
@@ -1419,7 +1563,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 83,
+      "bodyBatteryHighestValue": 86,
+      "bodyBatteryLowestValue": 29
     },
     "2026-02-19": {
       "userProfileId": 100000001,
@@ -1448,7 +1595,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 74,
+      "bodyBatteryHighestValue": 78,
+      "bodyBatteryLowestValue": 5
     },
     "2026-02-20": {
       "userProfileId": 100000001,
@@ -1477,7 +1627,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 81,
+      "bodyBatteryHighestValue": 85,
+      "bodyBatteryLowestValue": 26
     },
     "2026-02-21": {
       "userProfileId": 100000001,
@@ -1506,7 +1659,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 75,
+      "bodyBatteryHighestValue": 78,
+      "bodyBatteryLowestValue": 15
     },
     "2026-02-22": {
       "userProfileId": 100000001,
@@ -1535,7 +1691,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 83,
+      "bodyBatteryHighestValue": 86,
+      "bodyBatteryLowestValue": 25
     },
     "2026-02-23": {
       "userProfileId": 100000001,
@@ -1564,7 +1723,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 77,
+      "bodyBatteryHighestValue": 80,
+      "bodyBatteryLowestValue": 31
     },
     "2026-02-24": {
       "userProfileId": 100000001,
@@ -1593,7 +1755,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 74,
+      "bodyBatteryHighestValue": 77,
+      "bodyBatteryLowestValue": 26
     },
     "2026-02-25": {
       "userProfileId": 100000001,
@@ -1622,7 +1787,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 90,
+      "bodyBatteryHighestValue": 93,
+      "bodyBatteryLowestValue": 34
     },
     "2026-02-26": {
       "userProfileId": 100000001,
@@ -1651,7 +1819,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 83,
+      "bodyBatteryHighestValue": 86,
+      "bodyBatteryLowestValue": 22
     },
     "2026-02-27": {
       "userProfileId": 100000001,
@@ -1680,7 +1851,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 92,
+      "bodyBatteryHighestValue": 95,
+      "bodyBatteryLowestValue": 27
     },
     "2026-02-28": {
       "userProfileId": 100000001,
@@ -1709,7 +1883,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 87,
+      "bodyBatteryHighestValue": 87,
+      "bodyBatteryLowestValue": 22
     },
     "2026-03-01": {
       "userProfileId": 100000001,
@@ -1738,7 +1915,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 79,
+      "bodyBatteryHighestValue": 79,
+      "bodyBatteryLowestValue": 17
     },
     "2026-03-02": {
       "userProfileId": 100000001,
@@ -1767,7 +1947,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 71,
+      "bodyBatteryHighestValue": 75,
+      "bodyBatteryLowestValue": 11
     },
     "2026-03-03": {
       "userProfileId": 100000001,
@@ -1796,7 +1979,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 84,
+      "bodyBatteryHighestValue": 86,
+      "bodyBatteryLowestValue": 35
     },
     "2026-03-04": {
       "userProfileId": 100000001,
@@ -1825,7 +2011,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 91,
+      "bodyBatteryHighestValue": 95,
+      "bodyBatteryLowestValue": 38
     },
     "2026-03-05": {
       "userProfileId": 100000001,
@@ -1854,7 +2043,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 73,
+      "bodyBatteryHighestValue": 75,
+      "bodyBatteryLowestValue": 18
     },
     "2026-03-06": {
       "userProfileId": 100000001,
@@ -1883,7 +2075,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 75,
+      "bodyBatteryHighestValue": 77,
+      "bodyBatteryLowestValue": 20
     },
     "2026-03-07": {
       "userProfileId": 100000001,
@@ -1912,7 +2107,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 75,
+      "bodyBatteryHighestValue": 79,
+      "bodyBatteryLowestValue": 33
     },
     "2026-03-08": {
       "userProfileId": 100000001,
@@ -1941,7 +2139,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 73,
+      "bodyBatteryHighestValue": 73,
+      "bodyBatteryLowestValue": 13
     },
     "2026-03-09": {
       "userProfileId": 100000001,
@@ -1970,7 +2171,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 72,
+      "bodyBatteryHighestValue": 73,
+      "bodyBatteryLowestValue": 5
     },
     "2026-03-10": {
       "userProfileId": 100000001,
@@ -1999,7 +2203,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 89,
+      "bodyBatteryHighestValue": 90,
+      "bodyBatteryLowestValue": 21
     },
     "2026-03-11": {
       "userProfileId": 100000001,
@@ -2028,7 +2235,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 72,
+      "bodyBatteryHighestValue": 73,
+      "bodyBatteryLowestValue": 28
     },
     "2026-03-12": {
       "userProfileId": 100000001,
@@ -2057,7 +2267,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 87,
+      "bodyBatteryHighestValue": 90,
+      "bodyBatteryLowestValue": 36
     },
     "2026-03-13": {
       "userProfileId": 100000001,
@@ -2086,7 +2299,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 76,
+      "bodyBatteryHighestValue": 77,
+      "bodyBatteryLowestValue": 10
     },
     "2026-03-14": {
       "userProfileId": 100000001,
@@ -2115,7 +2331,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 86,
+      "bodyBatteryHighestValue": 88,
+      "bodyBatteryLowestValue": 23
     },
     "2026-03-15": {
       "userProfileId": 100000001,
@@ -2144,7 +2363,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 77,
+      "bodyBatteryHighestValue": 80,
+      "bodyBatteryLowestValue": 16
     },
     "2026-03-16": {
       "userProfileId": 100000001,
@@ -2173,7 +2395,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 68,
+      "bodyBatteryHighestValue": 70,
+      "bodyBatteryLowestValue": 5
     },
     "2026-03-17": {
       "userProfileId": 100000001,
@@ -2202,7 +2427,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 84,
+      "bodyBatteryHighestValue": 85,
+      "bodyBatteryLowestValue": 30
     },
     "2026-03-18": {
       "userProfileId": 100000001,
@@ -2231,7 +2459,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 71,
+      "bodyBatteryHighestValue": 73,
+      "bodyBatteryLowestValue": 30
     },
     "2026-03-19": {
       "userProfileId": 100000001,
@@ -2260,7 +2491,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 75,
+      "bodyBatteryHighestValue": 79,
+      "bodyBatteryLowestValue": 6
     },
     "2026-03-20": {
       "userProfileId": 100000001,
@@ -2289,7 +2523,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 91,
+      "bodyBatteryHighestValue": 92,
+      "bodyBatteryLowestValue": 42
     },
     "2026-03-21": {
       "userProfileId": 100000001,
@@ -2318,7 +2555,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 75,
+      "bodyBatteryHighestValue": 75,
+      "bodyBatteryLowestValue": 8
     },
     "2026-03-22": {
       "userProfileId": 100000001,
@@ -2347,7 +2587,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 88,
+      "bodyBatteryHighestValue": 89,
+      "bodyBatteryLowestValue": 16
     },
     "2026-03-23": {
       "userProfileId": 100000001,
@@ -2376,7 +2619,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 86,
+      "bodyBatteryHighestValue": 89,
+      "bodyBatteryLowestValue": 31
     },
     "2026-03-24": {
       "userProfileId": 100000001,
@@ -2405,7 +2651,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 86,
+      "bodyBatteryHighestValue": 88,
+      "bodyBatteryLowestValue": 37
     },
     "2026-03-25": {
       "userProfileId": 100000001,
@@ -2434,7 +2683,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 91,
+      "bodyBatteryHighestValue": 95,
+      "bodyBatteryLowestValue": 31
     },
     "2026-03-26": {
       "userProfileId": 100000001,
@@ -2463,7 +2715,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 72,
+      "bodyBatteryHighestValue": 76,
+      "bodyBatteryLowestValue": 11
     },
     "2026-03-27": {
       "userProfileId": 100000001,
@@ -2492,7 +2747,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 81,
+      "bodyBatteryHighestValue": 81,
+      "bodyBatteryLowestValue": 27
     },
     "2026-03-28": {
       "userProfileId": 100000001,
@@ -2521,7 +2779,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 88,
+      "bodyBatteryHighestValue": 91,
+      "bodyBatteryLowestValue": 47
     },
     "2026-03-29": {
       "userProfileId": 100000001,
@@ -2550,7 +2811,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 79,
+      "bodyBatteryHighestValue": 81,
+      "bodyBatteryLowestValue": 39
     },
     "2026-03-30": {
       "userProfileId": 100000001,
@@ -2579,7 +2843,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 68,
+      "bodyBatteryHighestValue": 69,
+      "bodyBatteryLowestValue": 5
     },
     "2026-03-31": {
       "userProfileId": 100000001,
@@ -2608,7 +2875,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 86,
+      "bodyBatteryHighestValue": 90,
+      "bodyBatteryLowestValue": 34
     },
     "2026-04-01": {
       "userProfileId": 100000001,
@@ -2637,7 +2907,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 86,
+      "bodyBatteryHighestValue": 88,
+      "bodyBatteryLowestValue": 22
     },
     "2026-04-02": {
       "userProfileId": 100000001,
@@ -2666,7 +2939,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 68,
+      "bodyBatteryHighestValue": 69,
+      "bodyBatteryLowestValue": 14
     },
     "2026-04-03": {
       "userProfileId": 100000001,
@@ -2695,7 +2971,10 @@
       "lowestSpo2": 93.0,
       "avgWakingRespirationValue": 15.2,
       "lowestRespirationValue": 12.0,
-      "highestRespirationValue": 18.0
+      "highestRespirationValue": 18.0,
+      "bodyBatteryAtWakeTime": 72,
+      "bodyBatteryHighestValue": 73,
+      "bodyBatteryLowestValue": 12
     }
   },
   "readiness": {

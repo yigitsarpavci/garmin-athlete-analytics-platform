@@ -119,16 +119,6 @@ make test   # or python3 tests/run_tests.py
 - **Rules first, LLM second.** Plans, thresholds and debriefs are deterministic and tested; the AI coach only explains them, and works without a key.
 - **Mixins over one engine class.** `GarminAthleteEngine` is composed from focused mixins (load, quota, sleep, strength, debrief), which keeps files small but couples them through shared state.
 
-## Known Limitations
-
-- **Single athlete.** One profile and one data folder; there is no multi-user support.
-- **Depends on an unofficial Garmin API.** Sync goes through a community MCP server and Garmin Connect's web session; Garmin changes can break it (demo mode keeps working).
-- **Guidance, not medical advice.** The thresholds are population-level heuristics from the literature, not individual injury predictions.
-- **Turkish product copy.** UI text, coaching messages and engine comments are Turkish (see below); the code identifiers and this README are English.
-- **The macOS app is unsigned** (ad-hoc) and Apple Silicon only.
-
----
-
 ## REST API Reference
 
 | Endpoint | Method | Description |

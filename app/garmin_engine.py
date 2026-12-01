@@ -405,11 +405,14 @@ class GarminAthleteEngine(
             if not isinstance(s, dict) or "error" in s:
                 continue
             sl = self.sleep_stats.get(dt, {})
-            rd_list = self.readiness.get(dt, [])
+            # live exports give a list per day, the demo data a single dict
+            rd_raw = self.readiness.get(dt)
             rd = {}
-            if isinstance(rd_list, list) and len(rd_list) > 0:
-                wakeup = [x for x in rd_list if isinstance(x, dict) and x.get("inputContext") == "AFTER_WAKEUP_RESET"]
-                rd = wakeup[0] if wakeup else rd_list[0]
+            if isinstance(rd_raw, dict):
+                rd = rd_raw
+            elif isinstance(rd_raw, list) and len(rd_raw) > 0:
+                wakeup = [x for x in rd_raw if isinstance(x, dict) and x.get("inputContext") == "AFTER_WAKEUP_RESET"]
+                rd = wakeup[0] if wakeup else rd_raw[0]
 
             sleep_start_ms = sl.get("localSleepStartTimeInMillis")
             sleep_end_ms = sl.get("localSleepEndTimeInMillis")
@@ -454,7 +457,8 @@ class GarminAthleteEngine(
                           if sl.get("deepTime", sl.get("deepSleepSeconds")) is not None else None,
                 "light_h": (sl.get("lightTime", sl.get("lightSleepSeconds")) or 0) / 3600.0
                            if sl.get("lightTime", sl.get("lightSleepSeconds")) is not None else None,
-                "rem_h": (sl.get("remTime") or 0) / 3600.0 if sl.get("remTime") is not None else None,
+                "rem_h": (sl.get("remTime", sl.get("remSleepSeconds")) or 0) / 3600.0
+                         if sl.get("remTime", sl.get("remSleepSeconds")) is not None else None,
                 "hrv_night": sl.get("avgOvernightHrv"),
                 "hrv_7d": sl.get("hrv7dAverage"),
                 "sleep_start_hr": sleep_start_hr,
