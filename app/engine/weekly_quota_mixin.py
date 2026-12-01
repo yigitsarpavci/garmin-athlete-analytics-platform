@@ -53,7 +53,7 @@ _BASE_QUOTA_TEMPLATES: Dict[str, Dict[str, str]] = {
         "target_pace": "",
         "duration": "Quick Workout",
         "badge": "Tempo",
-        "protocol_day_code": "monday",
+        "protocol_day_code": "tempo",
         "coaching_note": "Saatte Quick Workout > Tempo seç; Yüksek Aerobik barını doldurur.",
     },
     "gym_a": {

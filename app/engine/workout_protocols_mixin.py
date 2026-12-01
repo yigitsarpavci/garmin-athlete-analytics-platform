@@ -380,9 +380,6 @@ class WorkoutProtocolsMixin:
 
     def _protocol_tempo_run(self, tempo_note, tempo_status, prot_g) -> Dict[str, Any]:
         """Yüksek Aerobik: Quick Workout > Tempo."""
-        mx = fnum(getattr(self, "max_hr_estimate", 0), 200)
-        z3_lo = int(round(0.77 * mx))
-        z3_hi = int(round(0.84 * mx))
         return {
             "day_code": "tempo",
             "slot_label": "Tempo",
@@ -398,13 +395,13 @@ class WorkoutProtocolsMixin:
                 {
                     "num": 1, "name": "Quick Workout: Tempo",
                     "duration": "Quick Workout'ın önerdiği süre",
-                    "target_hr": f"{z3_lo} - {z3_hi} bpm (Zone 3 - 4)",
+                    "target_hr": "[[Z3_HR]] (Zone 3 - 4)",
                     "coaching_cue": "Saatte Quick Workout > Tempo seç; sprinte kaçmadan Yüksek Aerobik yükü biriktir.",
                 }
             ],
             "cooldown": "Quick Workout'ın soğuma adımı + hafif esneme.",
             "telemetry_targets": {
-                "hr_range": f"{z3_lo} - {z3_hi} bpm (Tempo)",
+                "hr_range": "[[Z3_HR]] (Tempo)",
                 "est_calories": self.nutrition_texts("tempo").get("spend_line", "--"),
                 "nutrition": f"{self.nutrition_texts('tempo')['line']} | 3.5 L Su",
             },

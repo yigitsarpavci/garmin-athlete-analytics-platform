@@ -84,20 +84,13 @@ flowchart TD
 
 ## 5-Point Post-Workout Debrief Protocol
 
-Following every session, the platform benchmarks live telemetry against baseline records:
+Following every session, the platform benchmarks live telemetry against baseline records and reports five points:
 
-```
-======================================================================
-📋 5-POINT POST-WORKOUT ATHLETIC DEBRIEF (synthetic demo data)
-======================================================================
-[1] Training Load & ACWR   : EPOC: 14.6 | Acute: 279 | Chronic: 279 | ACWR: 1.00 (Sweet Spot)
-[2] Productive Status      : Maintaining (VO2 Max: 48.0 ml/kg/min, Stabil)
-[3] 24h Daily Biometrics   : Weight: 78.0 kg | RHR: 55 bpm (-5 bpm vs 4w ago) | HRV: 48 ms | Sleep: 80/100 | BB: 74
-[4] Same-Sport HR Delta    : Avg: 112 bpm (-6 bpm vs last Workout A) | Max: 148 bpm (Cardiovascular Economy)
-[5] Gym Tonnage & PRs      : Total Volume: 7,430 kg (+300 kg vs last Workout A)
-                             Squat 70.0 kg 5x5 PR, Bench 50.0 kg 5x5 PR, Row 55.0 kg 5x5 PR
-======================================================================
-```
+1. **Training load and ACWR:** session EPOC, acute and chronic load, and their ratio.
+2. **Productive status:** the training status with its reason and the VO2 max trend.
+3. **Daily biometrics:** weight, resting heart rate, HRV, sleep, body battery and stress.
+4. **Same-sport heart-rate comparison:** average and maximum heart rate against the previous similar session.
+5. **Gym tonnage and records:** total volume, its change since the last session, and per-exercise sets.
 
 ---
 
