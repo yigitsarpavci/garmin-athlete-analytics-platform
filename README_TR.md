@@ -104,7 +104,7 @@ garmin-athlete-analytics-platform/
 │   ├── test_engine_calculations.py
 │   ├── test_api_endpoints.py
 │   └── test_data_integrity.py
-├── Makefile                          # Kısayol komutları (run, test, fetch)
+├── Makefile                          # Kısayol komutları (run, test, fetch, css, lint, clean)
 ├── README.md                         # İngilizce dokümantasyon
 └── README_TR.md                      # Türkçe dokümantasyon
 ```

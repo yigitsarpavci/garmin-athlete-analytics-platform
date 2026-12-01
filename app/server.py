@@ -662,7 +662,7 @@ class AthleteAppHandler(SimpleHTTPRequestHandler):
 def run(port: int = 8085) -> None:
     """
     Yerel HTTP sunucusunu belirtilen port üzerinden başlatır, arka plan otomatik
-    Garmin senkronizasyonunu (varsayılan 60 dk aralıkla, artımlı) ve oturum keep-alive nabzını (4 dk)
+    Garmin senkronizasyonunu (varsayılan 15 dk aralıkla, artımlı) ve oturum keep-alive nabzını (4 dk)
     devreye alır ve istekleri dinler.
 
     Args:

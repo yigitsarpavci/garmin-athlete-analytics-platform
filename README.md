@@ -237,9 +237,9 @@ garmin-athlete-analytics-platform/
 │   ├── test_engine_calculations.py
 │   ├── test_api_endpoints.py
 │   └── test_data_integrity.py
-├── .github/workflows/tests.yml       # CI: tests (Python 3.10 / 3.12) + JS syntax check
+├── .github/workflows/tests.yml       # CI: tests (3.10/3.12), coverage, ruff, Tailwind CSS and JS checks
 ├── requirements.txt                  # pandas, numpy (+ optional AI / FIT extras)
-├── Makefile                          # Unified run, test, and fetch shortcuts
+├── Makefile                          # Unified run, test, fetch, css, lint and clean shortcuts
 ├── README.md                         # English documentation
 ├── README_TR.md                      # Turkish documentation
 └── LICENSE                           # MIT License
