@@ -24,7 +24,7 @@ Bu platform, Garmin Connect'ten (biyometrik saat sensörleri ve Firstbeat metrik
 
 5. **Yüksek Çözünürlüklü İkili FIT (`1 Hz`), Adaptif Oturum Koruma ve Demo Modu:**
    - **İkili FIT & Gece HRV (`app/engine/fit_stream_parser.py`):** `1 Hz` nabız, kadans, adım uzunluğu, yerle temas süresi (`GCT`) ve dikey salınımı çözer; motor ayrıca 5 dakikalık gece HRV (Garmin HRV tabanı için kullanılır) ve günlük solunum dosyalarını yükler.
-   - **Kesintisiz Oturum & Tek Ekran Arayüz:** 4 dakikalık adaptif keep-alive döngüsü (`/api/session/keepalive`) ile oturum kirasını korur; tüm sayfalar (Genel Bakış, Branşlar, Geçmiş, Analizler) tek ekranda karanlık arayüzde sunulur.
+   - **Kesintisiz Oturum & Tek Ekran Arayüz:** adaptif keep-alive döngüsü (`/api/session/keepalive`; 4 dk'da bir kontrol, son Garmin temasından 14 dk geçmişse bağlanır) ile oturumu canlı tutar; tüm sayfalar (Genel Bakış, Branşlar, Geçmiş, Analizler) tek ekranda karanlık arayüzde sunulur.
    - **Sentetik Demo Modu:** Canlı Garmin oturumu olmadan denemek için `GARMIN_DEMO_MODE=1` veya `--demo` bayrağıyla `sample_data/` üzerinden çalıştırılabilir.
 
 ---
@@ -50,7 +50,7 @@ Bu platform, Garmin Connect'ten (biyometrik saat sensörleri ve Firstbeat metrik
   http://localhost:8085
   ```
 
-### 2. Test Süitini Çalıştırma (`101` Test, %72 Kapsam)
+### 2. Test Süitini Çalıştırma (`103` Test, %72 Kapsam)
 ```bash
 make test           # veya python3 tests/run_tests.py
 ```
@@ -101,9 +101,7 @@ garmin-athlete-analytics-platform/
 │   └── fetch_garmin_data.mjs         # Garmin Connect MCP veri çekme modülü
 ├── tests/                            # Otomatik Test Süiti
 │   ├── run_tests.py
-│   ├── test_engine_calculations.py
-│   ├── test_api_endpoints.py
-│   └── test_data_integrity.py
+│   └── test_*.py                     # 8 dosya, 103 test
 ├── Makefile                          # Kısayol komutları (run, test, fetch, css, lint, clean)
 ├── README.md                         # İngilizce dokümantasyon
 └── README_TR.md                      # Türkçe dokümantasyon
@@ -116,7 +114,7 @@ garmin-athlete-analytics-platform/
 | Uç Nokta | Metot | Açıklama |
 | :--- | :---: | :--- |
 | `/api/status` | `GET` | Sunucu sağlık durumu, demo/canlı modu ve yuvarlanan oturum bilgisi. |
-| `/api/session/keepalive` | `GET` / `POST` | Adaptif 4 dk Garmin Connect oturum koruma ve kira yenileme nabzı. |
+| `/api/session/keepalive` | `GET` / `POST` | Adaptif oturum koruma: 4 dk'da bir kontrol eder, son Garmin temasından 14 dk geçmişse bağlanır. |
 | `/api/overview` | `GET` | 93 günlük sporcu özeti, esnek haftalık kota, kilo, VO2 max ve uyku puanları. |
 | `/api/post-workout-debrief` | `GET` | 5 maddelik antrenman sonrası özet (isteğe bağlı `?idx=` seçicisiyle). |
 | `/api/daily-protocols` | `GET` | 8 esnek antrenman ve toparlanma şablonu (ağırlık ve beslenme hedefleriyle). |
@@ -124,6 +122,7 @@ garmin-athlete-analytics-platform/
 | `/api/activities` | `GET` | Kayıtlı tüm Garmin aktiviteleri (branş filtresi destekli). |
 | `/api/correlations` | `GET` | p-değerleriyle Pearson korelasyon matrisi. |
 | `/api/progression` | `GET` | Haftalık koşu hacmi (2 vs 3 koşu), A/B 5×5 kuvvet ilerlemesi ve deload değerlendirmesi. |
+| `/api/ai-models` | `GET` | Bu makinede kullanılabilen AI koç sağlayıcıları ve modelleri. |
 | `/api/sync` | `POST` | Canlı Garmin senkronizasyonu veya yerel telemetri yenileme. |
 | `/api/chat` | `POST` | Bağlam destekli AI koç sohbeti (Gemini / OpenAI / yerel `agy` CLI / kural motoru yedeği). |
 

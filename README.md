@@ -40,7 +40,7 @@ python3 app/server.py --demo   # synthetic data, no Garmin account needed
 - **Post-workout debrief.** Each session is compared on five points: load and ACWR, Garmin training status and VO₂ max trend, the last 24 h of biometrics (weight, resting HR, HRV, sleep, Body Battery), heart rate against the previous session of the same type, and strength tonnage and PRs.
 - **High-resolution data.** A binary `.fit` decoder (`app/engine/fit_stream_parser.py`) extracts 1 Hz heart rate, cadence, stride length, ground contact time and vertical oscillation; the engine also loads 5-minute overnight HRV (used for Garmin's HRV baseline) and daily respiration files.
 - **AI coach.** Chat that tries Gemini (Google GenAI SDK), then OpenAI (`gpt-4o-mini`), then a locally installed Antigravity `agy` CLI, and falls back to deterministic rule-based answers when none is available. The prompt carries the current load, plan and recent sessions.
-- **Sync.** Incremental Garmin sync every 15 minutes (`GARMIN_SYNC_INTERVAL_SEC`), quick retries when Garmin data is incomplete, a cross-process fetch lock, a 4-minute session keep-alive, and automatic reload when data files change.
+- **Sync.** Incremental Garmin sync every 15 minutes (`GARMIN_SYNC_INTERVAL_SEC`), quick retries when Garmin data is incomplete, a cross-process fetch lock, an adaptive session keep-alive (checks every 4 minutes, contacts Garmin only when the last contact is over 14 minutes old), and automatic reload when data files change.
 - **Demo mode.** `--demo` (or `GARMIN_DEMO_MODE=1`) runs everything on synthetic data in `sample_data/` without a Garmin account.
 
 ---
@@ -100,7 +100,7 @@ Following every session, the platform benchmarks live telemetry against baseline
 make test   # or python3 tests/run_tests.py
 ```
 
-101 tests (unit, API, data-integrity, security and UI-contract) cover the load and quota calculations, weekly-plan transitions (Monday reset, carrying over a deficit, off-plan runs), `.fit` and high-resolution stream parsing, the API endpoints, the security headers and host checks, and parity between the engine on real-shaped and synthetic data. Statement coverage of `app/` is 72% (CI, Python 3.12) and CI fails below 70%. CI runs on Python 3.10 and 3.12, lints with ruff, and fails if the precompiled Tailwind CSS is stale.
+103 tests (unit, API, data-integrity, security and UI-contract) cover the load and quota calculations, weekly-plan transitions (Monday reset, carrying over a deficit, off-plan runs), `.fit` and high-resolution stream parsing, the API endpoints, the security headers and host checks, and parity between the engine on real-shaped and synthetic data. Statement coverage of `app/` is 72% (CI, Python 3.12) and CI fails below 70%. CI runs on Python 3.10 and 3.12, lints with ruff, and fails if the precompiled Tailwind CSS is stale.
 
 ---
 
@@ -131,10 +131,11 @@ make test   # or python3 tests/run_tests.py
 | `/api/overview` | `GET` | Aggregated 93-day athlete overview, flexible weekly quota, weight, VO2 max, and sleep scores. |
 | `/api/post-workout-debrief` | `GET` | 5-point post-workout telemetry debrief with optional `?idx=` query selector. |
 | `/api/daily-protocols` | `GET` | 8 flexible workout and recovery protocol templates with progressive weights and nutrition targets. |
-| `/api/gym-history` | `GET` | Exercise-level resistance history, volume metrics, and personal records (PRs). |
+| `/api/gym-history` | `GET` | Paginated (`?limit=&offset=`) gym sessions with exercise-level sets, volume metrics and personal records (PRs). |
 | `/api/activities` | `GET` | All recorded Garmin activities (sport filter supported). |
 | `/api/correlations` | `GET` | Pearson correlation matrix with p-values. |
 | `/api/progression` | `GET` | Weekly run volume (2 vs 3 runs), A/B 5×5 strength progression and deload assessment. |
+| `/api/ai-models` | `GET` | AI coach providers and models available on this machine. |
 | `/api/sync` | `POST` | Trigger Garmin Connect sync with rolling lease reload fallback. |
 | `/api/chat` | `POST` | Context-aware AI coach chat (Gemini / OpenAI / `agy` CLI / rule-based fallback). |
 
@@ -145,7 +146,7 @@ make test   # or python3 tests/run_tests.py
 ### Prerequisites
 - Python 3.10+ and `pip install -r requirements.txt` (pandas, numpy)
 - (Optional) Node.js 18+ for live Garmin Connect telemetry sync (`make fetch`)
-- (Optional) Google GenAI or OpenAI API key for live AI coaching:
+- (Optional) Google GenAI or OpenAI API key for live AI coaching (install the SDK too: `pip install google-genai` or `pip install openai`):
   ```bash
   export GEMINI_API_KEY="your-gemini-api-key"
   # or
@@ -201,7 +202,7 @@ The dashboard serves personal health data, so the server is locked down to the l
 
 ## Language & Conventions
 
-- **Code identifiers, API keys and file names are English.** Product copy that the athlete reads (UI text, coaching messages, docstrings and comments in the engine) is **Turkish** by design: the app is a personal coaching tool for a Turkish-speaking athlete. The English README exists for developers; [README_TR.md](README_TR.md) mirrors it.
+- **Code identifiers, API keys and file names are English.** Product copy that the athlete reads (UI text, coaching messages, docstrings and comments in the engine) is **Turkish** by design: the app is a personal coaching tool for a Turkish-speaking athlete. The English README exists for developers; [README_TR.md](README_TR.md) summarizes it in Turkish.
 - Engine modules are mixins composed by `GarminAthleteEngine`; computation stays in the backend and the UI only renders.
 - Any change must keep `python -B tests/run_tests.py` green. CI (`.github/workflows/tests.yml`) runs the suite on Python 3.10 and 3.12 against synthetic `sample_data/`.
 - Install dependencies with `pip install -r requirements.txt`.
@@ -210,7 +211,7 @@ The dashboard serves personal health data, so the server is locked down to the l
 ```bash
 make css      # rebuild app/static/css/tailwind.css (Tailwind 3.4.17 CLI via npx; no runtime compiler in the browser)
 make lint     # ruff over app/ and tests/ (CI also checks scripts/)
-make test     # 101 tests
+make test     # 103 tests
 ```
 CI also fails when `css/tailwind.css` is stale. The Garmin sync is **incremental** (finalized days are cached; `node scripts/fetch_garmin_data.mjs --full` forces a complete refresh).
 
@@ -234,9 +235,7 @@ garmin-athlete-analytics-platform/
 │   └── fetch_garmin_data.mjs         # Garmin Connect MCP ingestion script
 ├── tests/                            # Automated unit & API test suite
 │   ├── run_tests.py
-│   ├── test_engine_calculations.py
-│   ├── test_api_endpoints.py
-│   └── test_data_integrity.py
+│   └── test_*.py                     # 8 files, 103 tests
 ├── .github/workflows/tests.yml       # CI: tests (3.10/3.12), coverage, ruff, Tailwind CSS and JS checks
 ├── requirements.txt                  # pandas, numpy (+ optional AI / FIT extras)
 ├── Makefile                          # Unified run, test, fetch, css, lint and clean shortcuts
