@@ -37,7 +37,7 @@ python3 app/server.py --demo   # synthetic data, no Garmin account needed
 
 - **Training load.** Reads Garmin's acute (7-day) and chronic (28-day) load and applies Gabbett's acute:chronic workload ratio bands: 0.80–1.30 is the target range, above 1.30 the plan stops adding runs, and from 1.50 it recommends a deload.
 - **Weekly plan.** Two full-body strength sessions (alternating Workout A / B, 5×5) and two to three runs, named after Garmin Quick Workouts (Interval, Tempo, Zone 2) with heart-rate bands from the athlete's own max HR. When Garmin's three load-focus bars are already full, the run target drops and a deload is suggested instead of extra volume. Lift targets come from the athlete's own set history.
-- **Post-workout debrief.** Each session is compared on five points: load and ACWR, Garmin training status and VO₂ max trend, the last 24 h of biometrics (weight, resting HR, HRV, sleep, Body Battery), heart rate against the previous session of the same type, and strength tonnage and PRs.
+- **Post-workout debrief.** Each session is compared on five points: load and ACWR, Garmin training status with current VO2 max, the last 24 h of biometrics (weight, resting HR, HRV, sleep, Body Battery), heart rate against the previous session of the same type, and strength tonnage and PRs.
 - **High-resolution data.** A binary `.fit` decoder (`app/engine/fit_stream_parser.py`) extracts 1 Hz heart rate, cadence, stride length, ground contact time and vertical oscillation; the engine also loads 5-minute overnight HRV (used for Garmin's HRV baseline) and daily respiration files.
 - **AI coach.** Chat that tries Gemini (Google GenAI SDK), then OpenAI (`gpt-4o-mini`), then a locally installed Antigravity `agy` CLI, and falls back to deterministic rule-based answers when none is available. The prompt carries the current load, plan and recent sessions.
 - **Sync.** Incremental Garmin sync every 15 minutes (`GARMIN_SYNC_INTERVAL_SEC`), quick retries when Garmin data is incomplete, a cross-process fetch lock, an adaptive session keep-alive (checks every 4 minutes, contacts Garmin only when the last contact is over 14 minutes old), and automatic reload when data files change.
@@ -87,8 +87,8 @@ flowchart TD
 Following every session, the platform benchmarks live telemetry against baseline records and reports five points:
 
 1. **Training load and ACWR:** session EPOC, acute and chronic load, and their ratio.
-2. **Productive status:** the training status with its reason and the VO2 max trend.
-3. **Daily biometrics:** weight, resting heart rate, HRV, sleep, body battery and stress.
+2. **Productive status:** the training status with its reason and the current VO2 max.
+3. **Daily biometrics:** weight, resting heart rate, HRV, sleep, Body Battery and stress.
 4. **Same-sport heart-rate comparison:** average and maximum heart rate against the previous similar session.
 5. **Gym tonnage and records:** total volume, its change since the last session, and per-exercise sets.
 
@@ -135,7 +135,6 @@ make test   # or python3 tests/run_tests.py
 | `/api/activities` | `GET` | All recorded Garmin activities (sport filter supported). |
 | `/api/correlations` | `GET` | Pearson correlation matrix with p-values. |
 | `/api/progression` | `GET` | Weekly run volume (2 vs 3 runs), A/B 5×5 strength progression and deload assessment. |
-| `/api/ai-models` | `GET` | AI coach providers and models available on this machine. |
 | `/api/sync` | `POST` | Trigger Garmin Connect sync with rolling lease reload fallback. |
 | `/api/chat` | `POST` | Context-aware AI coach chat (Gemini / OpenAI / `agy` CLI / rule-based fallback). |
 
@@ -165,6 +164,7 @@ make test   # or python3 tests/run_tests.py
   make run                       # Live telemetry (or ./scripts/run_app.sh)
   python3 app/server.py --demo   # Offline synthetic demo mode (or GARMIN_DEMO_MODE=1)
   ```
+  `make run` needs a POSIX shell; on Windows start the server with `python app/server.py`.
   Open your browser at `http://localhost:8085`.
 
 ### 2. Run All Tests
@@ -174,8 +174,10 @@ make test         # or python3 tests/run_tests.py
 
 ### 3. Sync Fresh Telemetry from Garmin Connect
 ```bash
-make fetch        # or node ./scripts/fetch_garmin_data.mjs
+npx -y @etweisberg/garmin-connect-mcp   # once: install the Garmin Connect MCP and sign in
+make fetch                              # or node ./scripts/fetch_garmin_data.mjs
 ```
+The fetcher reuses that MCP's client and its saved session (`~/.garmin-connect-mcp/session.json`).
 
 ---
 
@@ -187,7 +189,7 @@ Age, height, gender and goals are **never hard-coded**. They are read at runtime
 2. `data/raw_profile.json` – downloaded from Garmin Connect by `make fetch` (birth date → age, height, gender, lactate-threshold HR).
 3. Neutral defaults. `/api/overview` then reports `athlete.profile_missing`, so the UI/CLI can tell the user which fields to fill in.
 
-Everything else is derived from the athlete's **own Garmin data**: weight history, max/resting HR, Zone 2 and interval heart-rate bands (percentages of max HR), Zone 2 pace (efficiency factor at Z2 heart rate), interval pace (90% of the current 5K pace), HR/power zones, lift starting loads (from body weight) and progression (from Garmin set data). Optional profile keys: `target_weight_kg`, `max_hr`, `lactate_threshold_hr`, `goal_5k_time` (e.g. `"24:30"`), `z2_goal_pace` (`"5:00"`), `z2_goal_date` (`"2027-04-15"`). Macro periods, the activity window, the Zone 2 goal timeline and guest-plan heart-rate bands are all derived from your own date range, Garmin data or profile; there are no hard-coded dates.
+Everything else is derived from the athlete's **own Garmin data**: weight history, max/resting HR, Zone 2 and interval heart-rate bands (percentages of max HR), Zone 2 pace (efficiency factor at Z2 heart rate), interval pace (90% of the current 5K pace), heart-rate zones, lift starting loads (from body weight) and progression (from Garmin set data). Optional profile keys: `target_weight_kg`, `max_hr`, `lactate_threshold_hr`, `goal_5k_time` (e.g. `"24:30"`), `z2_goal_pace` (`"5:00"`), `z2_goal_date` (`"2027-04-15"`). The activity window and the Zone 2 goal timeline are derived from your own date range, Garmin data or profile; there are no hard-coded dates.
 
 ## Security & Privacy
 
@@ -204,7 +206,7 @@ The dashboard serves personal health data, so the server is locked down to the l
 
 - **Code identifiers, API keys and file names are English.** Product copy that the athlete reads (UI text, coaching messages, docstrings and comments in the engine) is **Turkish** by design: the app is a personal coaching tool for a Turkish-speaking athlete. The English README exists for developers; [README_TR.md](README_TR.md) summarizes it in Turkish.
 - Engine modules are mixins composed by `GarminAthleteEngine`; computation stays in the backend and the UI only renders.
-- Any change must keep `python -B tests/run_tests.py` green. CI (`.github/workflows/tests.yml`) runs the suite on Python 3.10 and 3.12 against synthetic `sample_data/`.
+- Any change must keep `python3 -B tests/run_tests.py` green. CI (`.github/workflows/tests.yml`) runs the suite on Python 3.10 and 3.12 against synthetic `sample_data/`.
 - Install dependencies with `pip install -r requirements.txt`.
 
 ### Developer Tooling
@@ -248,7 +250,7 @@ garmin-athlete-analytics-platform/
 
 ## Stack
 
-Python 3.10+ (standard-library HTTP server, pandas, NumPy) · Node.js MCP client for Garmin Connect · vanilla ES modules with hand-built SVG/CSS charts, precompiled Tailwind · Swift / WKWebView macOS wrapper · unittest, ruff, GitHub Actions, CodeQL, Dependabot.
+Python 3.10+ (standard-library HTTP server, pandas, NumPy) · Node.js MCP client for Garmin Connect · vanilla JavaScript with hand-built SVG/CSS charts, precompiled Tailwind · Swift / WKWebView macOS wrapper · unittest, ruff, GitHub Actions, CodeQL, Dependabot.
 
 ## License
 

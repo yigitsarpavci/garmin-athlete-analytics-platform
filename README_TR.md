@@ -24,7 +24,7 @@ Bu platform, Garmin Connect'ten (biyometrik saat sensörleri ve Firstbeat metrik
 
 5. **Yüksek Çözünürlüklü İkili FIT (`1 Hz`), Adaptif Oturum Koruma ve Demo Modu:**
    - **İkili FIT & Gece HRV (`app/engine/fit_stream_parser.py`):** `1 Hz` nabız, kadans, adım uzunluğu, yerle temas süresi (`GCT`) ve dikey salınımı çözer; motor ayrıca 5 dakikalık gece HRV (Garmin HRV tabanı için kullanılır) ve günlük solunum dosyalarını yükler.
-   - **Kesintisiz Oturum & Tek Ekran Arayüz:** adaptif keep-alive döngüsü (`/api/session/keepalive`; 4 dk'da bir kontrol, son Garmin temasından 14 dk geçmişse bağlanır) ile oturumu canlı tutar; tüm sayfalar (Genel Bakış, Branşlar, Geçmiş, Analizler) tek ekranda karanlık arayüzde sunulur.
+   - **Kesintisiz Oturum & Tek Ekran Arayüz:** adaptif arka plan keep-alive döngüsü (4 dk'da bir kontrol, son Garmin temasından 14 dk geçmişse bağlanır) ile oturumu canlı tutar; tüm sayfalar (Genel Bakış, Branşlar, Geçmiş, Analizler) tek ekranda karanlık arayüzde sunulur.
    - **Sentetik Demo Modu:** Canlı Garmin oturumu olmadan denemek için `GARMIN_DEMO_MODE=1` veya `--demo` bayrağıyla `sample_data/` üzerinden çalıştırılabilir.
 
 ---
@@ -49,6 +49,7 @@ Bu platform, Garmin Connect'ten (biyometrik saat sensörleri ve Firstbeat metrik
   # Tarayıcınızda açın:
   http://localhost:8085
   ```
+  `make run` POSIX kabuğu gerektirir; Windows'ta sunucuyu `python app/server.py` ile başlatın.
 
 ### 2. Test Süitini Çalıştırma (`103` Test, %72 Kapsam)
 ```bash
@@ -58,9 +59,11 @@ make test           # veya python3 tests/run_tests.py
 
 ### 3. Canlı Garmin Connect Telemetrisini Güncelleme
 ```bash
+npx -y @etweisberg/garmin-connect-mcp   # bir kez: Garmin Connect MCP'yi kurup oturum açın
 # Garmin Connect üzerinden son aktiviteler, uyku, tartı/kilo ve salon setlerini çeker:
 make fetch          # veya node ./scripts/fetch_garmin_data.mjs
 ```
+Veri çekici bu MCP'nin istemcisini ve kayıtlı oturumunu (`~/.garmin-connect-mcp/session.json`) kullanır.
 
 ---
 
@@ -114,7 +117,7 @@ garmin-athlete-analytics-platform/
 | Uç Nokta | Metot | Açıklama |
 | :--- | :---: | :--- |
 | `/api/status` | `GET` | Sunucu sağlık durumu, demo/canlı modu ve yuvarlanan oturum bilgisi. |
-| `/api/session/keepalive` | `GET` / `POST` | Adaptif oturum koruma: 4 dk'da bir kontrol eder, son Garmin temasından 14 dk geçmişse bağlanır. |
+| `/api/session/keepalive` | `GET` / `POST` | `GET` yerel oturum durumunu okur, `POST` hemen bir keep-alive isteği gönderir. |
 | `/api/overview` | `GET` | 93 günlük sporcu özeti, esnek haftalık kota, kilo, VO2 max ve uyku puanları. |
 | `/api/post-workout-debrief` | `GET` | 5 maddelik antrenman sonrası özet (isteğe bağlı `?idx=` seçicisiyle). |
 | `/api/daily-protocols` | `GET` | 8 esnek antrenman ve toparlanma şablonu (ağırlık ve beslenme hedefleriyle). |
@@ -122,7 +125,6 @@ garmin-athlete-analytics-platform/
 | `/api/activities` | `GET` | Kayıtlı tüm Garmin aktiviteleri (branş filtresi destekli). |
 | `/api/correlations` | `GET` | p-değerleriyle Pearson korelasyon matrisi. |
 | `/api/progression` | `GET` | Haftalık koşu hacmi (2 vs 3 koşu), A/B 5×5 kuvvet ilerlemesi ve deload değerlendirmesi. |
-| `/api/ai-models` | `GET` | Bu makinede kullanılabilen AI koç sağlayıcıları ve modelleri. |
 | `/api/sync` | `POST` | Canlı Garmin senkronizasyonu veya yerel telemetri yenileme. |
 | `/api/chat` | `POST` | Bağlam destekli AI koç sohbeti (Gemini / OpenAI / yerel `agy` CLI / kural motoru yedeği). |
 
@@ -130,7 +132,7 @@ garmin-athlete-analytics-platform/
 
 Yaş, boy, cinsiyet ve hedefler **kodda tutulmaz**; çalışma anında şu sırayla okunur: (1) `data/athlete_profile.json` (isteğe bağlı, kendi yazdığın geçersiz kılmalar; örnek: `athlete_profile.example.json`), (2) `make fetch` ile Garmin'den inen `data/raw_profile.json` (doğum tarihi → yaş, boy, cinsiyet, laktat eşiği nabzı), (3) nötr varsayılanlar (`/api/overview` içindeki `athlete.profile_missing` eksik alanları söyler).
 
-Geri kalan her şey sporcunun **kendi Garmin verisinden** türetilir: kilo geçmişi, maks/dinlenik nabız, Zone 2 ve interval nabız bantları, Zone 2 / interval tempoları, HR ve güç zonları, kuvvet başlangıç yükleri ve progresyon. İsteğe bağlı anahtarlar: `target_weight_kg`, `max_hr`, `lactate_threshold_hr`, `goal_5k_time`, `z2_goal_pace`, `z2_goal_date`. Makro dönemler, aktivite penceresi, Zone 2 hedef çizelgesi ve misafir plan nabız bantları kendi tarih aralığından, Garmin verisinden veya profilden türetilir; kodda sabit tarih yoktur.
+Geri kalan her şey sporcunun **kendi Garmin verisinden** türetilir: kilo geçmişi, maks/dinlenik nabız, Zone 2 ve interval nabız bantları, Zone 2 / interval tempoları, nabız zonları, kuvvet başlangıç yükleri ve progresyon. İsteğe bağlı anahtarlar: `target_weight_kg`, `max_hr`, `lactate_threshold_hr`, `goal_5k_time`, `z2_goal_pace`, `z2_goal_date`. Aktivite penceresi ve Zone 2 hedef çizelgesi kendi tarih aralığından, Garmin verisinden veya profilden türetilir; kodda sabit tarih yoktur.
 
 ## Güvenlik ve Gizlilik
 
@@ -146,6 +148,6 @@ Panel kişisel sağlık verisi sunduğu için sunucu yalnızca bu bilgisayara ki
 ## Dil ve Kurallar
 
 - **Kod tanımlayıcıları, API anahtarları ve dosya adları İngilizcedir.** Sporcunun okuduğu metinler (arayüz, koç mesajları, motor docstring ve yorumları) bilinçli olarak **Türkçedir**. İngilizce README geliştiriciler içindir; bu dosya onun Türkçe karşılığıdır.
-- Her değişiklikte `python -B tests/run_tests.py` yeşil kalmalıdır. CI, testleri Python 3.10 ve 3.12'de sentetik `sample_data/` ile çalıştırır.
+- Her değişiklikte `python3 -B tests/run_tests.py` yeşil kalmalıdır. CI, testleri Python 3.10 ve 3.12'de sentetik `sample_data/` ile çalıştırır.
 - Bağımlılıklar: `pip install -r requirements.txt`.
 
